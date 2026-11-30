@@ -4,10 +4,14 @@ import { FaCartShopping } from "react-icons/fa6";
 import { FaSearch } from "react-icons/fa";
 import { GiHamburgerMenu } from "react-icons/gi";
 import { data, Link  } from "react-router-dom";
+import { useContext } from "react";
+import { UserContext } from "./Addtocontext";
 
 
 const Navbar = () => {
+    let {cartTotal}=useContext(UserContext)
 
+ 
 
 
 
@@ -41,13 +45,13 @@ const Navbar = () => {
         
            
           </a>
-          <a href="" className="   w-10  h-10 flex  justify-center items-center hover:scale-120 relative">
-            <div className="absolute text-sm flex text-center  font-bold p-2 justify-center items-center right-0 top-0 bg-red-500 h-4  w-4 rounded-full">0</div>
+          <Link to={"/Cartpage"} className="   w-10  h-10 flex  justify-center items-center hover:scale-120 relative">
+            <div className="absolute text-[0.6rem] flex text-center  font-bold p-2 justify-center items-center right-0 top-0 bg-red-500 h-4  w-4 rounded-full">{cartTotal()}</div>
 
 
         
             <FaCartShopping />
-          </a>
+          </Link>
           <a href="" className=" flex  justify-center items-center  hover:scale-120">
               <IoIosContact />
            

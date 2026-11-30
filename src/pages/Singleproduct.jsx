@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from "react";
+import React, { useContext, useEffect, useState } from "react";
 import { data, useParams } from "react-router-dom";
 import { productinfo } from "../data";
 import { use } from "react";
@@ -7,8 +7,13 @@ import { FaArrowRight } from "react-icons/fa";
 import { FaArrowLeft } from "react-icons/fa6";
 import { IoMdStar } from "react-icons/io";
 import Products from "../components/Products";
+import UserData, { UserContext } from "../components/Addtocontext";
+
 
 const Singleproduct = () => {
+
+
+  let {addToCart}=useContext(UserContext)
   const [sizes, setsizes] = useState("");
   const [color, setcolor] = useState("");
   const [imageset, setimageset] = useState("");
@@ -22,12 +27,12 @@ const Singleproduct = () => {
     const data = productinfo.find((e) => e.id == pid);
     if (data) {
       setdatapr(data);
-      setsizes(data.sizes[0]);
+      // setsizes(data.sizes[0]);
       setimageset(data.images[0]);
       setcolors(data.colors[0].name);
       setcolor(data.colors);
     } else {
-      setdatapr(undefined);
+      setdatapr(undefined)
     }
   }, [datapr, data, pid]);
 
@@ -148,7 +153,14 @@ const Singleproduct = () => {
               </div>
 
               <div className=" flex  pt-4 justify-between items-center ">
-                <button className=" h-12 bg-red-500 text-xl white font-mono w-48 rounded-xl whitespace-nowrap text-white  cursor-pointer active:scale-110 max-[1293px]:w-40 max-[1124px]:text-lg max-[1124px]:w-35 max-[369px]:w-30 max-[369px]:text-sm">
+                <button 
+                onClick={()=>{addToCart(datapr.id,sizes,colors)
+
+
+                }}
+                
+                
+                className=" h-12 bg-red-500 text-xl white font-mono w-48 rounded-xl whitespace-nowrap text-white  cursor-pointer active:scale-110 max-[1293px]:w-40 max-[1124px]:text-lg max-[1124px]:w-35 max-[369px]:w-30 max-[369px]:text-sm">
                   Add to cart
                 </button>
                 <button className=" h-12 bg-white text-xl text-red-500 font-mono whitespace-nowrap  w-48 rounded-xl cursor-pointer active:scale-110 max-[1293px]:w-40 max-[1124px]:text-lg max-[1124px]:w-35 max-[369px]:w-30 max-[369px]:text-sm ">

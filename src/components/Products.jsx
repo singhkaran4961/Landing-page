@@ -1,8 +1,11 @@
+import { useContext } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
+import { UserContext } from "./Addtocontext";
 
 
 const Products = ({name,price,img,element}) => {
 
+const {addToCart}= useContext(UserContext)
 
  let location= useLocation()
  let navigate=useNavigate()
@@ -33,12 +36,23 @@ const Products = ({name,price,img,element}) => {
 
         <button 
 
-     
+     onClick={(e)=>{
+      e.preventDefault()
+        location.pathname="";
+        location.pathname=`/productpage/${element.id}`
+        navigate(location.pathname)
+
+  
+    
+     }}
       
         
         
         
-        className='bg-red-500 p-2 rounded-xl mt-2 text-white cursor-pointer text-sm active:scale-120'>Add to cart</button>
+        className='bg-red-500 p-2 rounded-xl mt-2 text-white cursor-pointer text-sm active:scale-120
+      
+        
+        '>Add to cart</button>
 
 
         
