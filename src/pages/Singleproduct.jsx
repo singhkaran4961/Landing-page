@@ -9,14 +9,12 @@ import { IoMdStar } from "react-icons/io";
 import Products from "../components/Products";
 import UserData, { UserContext } from "../components/Addtocontext";
 
-
 const Singleproduct = () => {
-
-
-  let {addToCart}=useContext(UserContext)
+  let { addToCart } = useContext(UserContext);
   const [sizes, setsizes] = useState("");
   const [color, setcolor] = useState("");
   const [imageset, setimageset] = useState("");
+ 
 
   const [colors, setcolors] = useState("");
   let { pid } = useParams();
@@ -27,12 +25,13 @@ const Singleproduct = () => {
     const data = productinfo.find((e) => e.id == pid);
     if (data) {
       setdatapr(data);
-      // setsizes(data.sizes[0]);
+
       setimageset(data.images[0]);
       setcolors(data.colors[0].name);
       setcolor(data.colors);
+    
     } else {
-      setdatapr(undefined)
+      setdatapr(undefined);
     }
   }, [datapr, data, pid]);
 
@@ -42,40 +41,28 @@ const Singleproduct = () => {
         <Errorpage />
       ) : (
         <div className="h-auto pb-10 flex flex-col justify-center items-center w-full bg-blue-400  pt-30">
-          <div className="h-[80vh] flex w-full justify-center  items-center max-[1293px]:gap-4   max-[1124px]:flex-col max-[1124px]:h-auto  ">
-            <div className=" w-[50%] h-full flex  justify-center gap-4 flex-col items-center max-[1124px]:w-full   ">
+          <div className="h-auto flex w-full justify-center  items-center max-[1293px]:gap-4   max-[1124px]:flex-col max-[1124px]:h-auto  ">
+            <div className=" w-[50%] h-full flex  gap-3 justify-center items-center max-[604px]:flex-col max-[1124px]:w-full   ">
               <div className="flex  gap-4 max-[466px]:flex-col">
-                <div className="h-105 w-90 overflow-hidden  max-[369px]:h-80  max-[369px]:w-65">
+                <div className="h-110 w-95 overflow-hidden  max-[390px]:h-80  max-[390px]:w-65">
                   <img
                     src={imageset}
                     className="h-full w-full transition-all duration-150 ease-in hover:cursor-zoom-in hover:scale-130 "
                     alt={datapr.title}
                   />
                 </div>
-                <div className=" h-105 w-15  justify-end flex flex-col gap-2  max-[466px]:flex-row max-[466px]:h-10 max-[466px]:w-full max-[466px]:justify-center max-[466px]:gap-8">
-                  <button
-                    onClick={() => {}}
-                    className="bg-gray-300 p-4 rounded-xl  flex justify-center items-center cursor-pointer active:scale-110"
-                  >
-                    <FaArrowLeft />
-                  </button>
-                  <button
-                    onClick={() => {}}
-                    className="bg-gray-300 p-4 rounded-xl  flex justify-center items-center  cursor-pointer active:scale-110"
-                  >
-                    <FaArrowRight />
-                  </button>
-                </div>
+               
               </div>
-              <div className="flex w-full justify-center overflow-hidden items-center gap-15 max-[604px]:w-110  max-[466px]:w-90 max-[369px]:w-70">
+              <div className="flex  justify-center overflow-hidden items-center flex-col  gap-5 max-[604px]:flex-row ">
                 {datapr.images.map((element, idx) => {
                   return (
                     <div
                       onClick={() => {
                         setimageset(element);
+                       
                       }}
                       key={idx}
-                      className="  bg-amber-200 overflow-hidden cursor-pointer h-33 w-32 transition-all duration-150 ease-in hover:scale-120  max-[604px]:h-20 max-[369px]:h-15"
+                      className="  bg-amber-200 overflow-hidden cursor-pointer h-33 w-32 transition-all duration-150 ease-in hover:scale-120  max-[604px]:w-28 max-[604px]:h-22 max-[390px]:h-15 max-[390px]:w-18"
                     >
                       <img src={element} className="h-full w-full" alt="" />
                     </div>
@@ -133,7 +120,12 @@ const Singleproduct = () => {
 
               <div className="pt-2 text-xl font-bold  font-mono ">
                 <div className=" flex">
-                  Size: <h1 className="text-gray-700">{sizes}</h1>
+                  Size:
+                  <h1
+                    className={`${sizes == " Please provide the size" ? `text-red-500 text-lg` : `text-gray-700`}`}
+                  >
+                    {sizes}
+                  </h1>
                 </div>
                 <div className=" flex text-lg justify-start gap-3">
                   {datapr.sizes.map((e, idx) => {
@@ -153,14 +145,12 @@ const Singleproduct = () => {
               </div>
 
               <div className=" flex  pt-4 justify-between items-center ">
-                <button 
-                onClick={()=>{addToCart(datapr.id,sizes,colors)
-
-
-                }}
-                
-                
-                className=" h-12 bg-red-500 text-xl white font-mono w-48 rounded-xl whitespace-nowrap text-white  cursor-pointer active:scale-110 max-[1293px]:w-40 max-[1124px]:text-lg max-[1124px]:w-35 max-[369px]:w-30 max-[369px]:text-sm">
+                <button
+                  onClick={() => {
+                    addToCart(datapr.id, sizes, setsizes);
+                  }}
+                  className=" h-12 bg-red-500 text-xl white font-mono w-48 rounded-xl whitespace-nowrap text-white  cursor-pointer active:scale-110 max-[1293px]:w-40 max-[1124px]:text-lg max-[1124px]:w-35 max-[369px]:w-30 max-[369px]:text-sm"
+                >
                   Add to cart
                 </button>
                 <button className=" h-12 bg-white text-xl text-red-500 font-mono whitespace-nowrap  w-48 rounded-xl cursor-pointer active:scale-110 max-[1293px]:w-40 max-[1124px]:text-lg max-[1124px]:w-35 max-[369px]:w-30 max-[369px]:text-sm ">

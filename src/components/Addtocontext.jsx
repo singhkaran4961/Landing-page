@@ -27,9 +27,9 @@ function cartTotal(){
 
   }
 
-  function addToCart(id, size) {
+  function addToCart(id, size,setsizes) {
     if (size == "") {
-      alert("please provide the size");
+     setsizes(" Please provide the size")
       return;
     }
     let copy = structuredClone(cartItem);
