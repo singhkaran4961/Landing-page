@@ -2,114 +2,109 @@ import React, { useEffect, useState } from "react";
 import { MdOutlineSearch } from "react-icons/md";
 import Products from "../components/Products";
 import { productinfo } from "../data";
-import Footer from "../components/Footer";
 
 
 const Productpage = () => {
   const [sort, setSort] = useState("Relevant");
-  const [checkbox, setcheckbox] = useState([])
+  const [checkbox, setcheckbox] = useState([]);
   const [search, setSearch] = useState(null);
   const [productData, setProductData] = useState(false);
-  const [loadstate, setloadstate] = useState("Loading...")
+  const [loadstate, setloadstate] = useState("Loading...");
   function Sorting(e) {
     setSort(e.target.value);
+
+
+    
   }
 
-  function handlecheck(e){
-   let {checked,value}=e.target
+  function handlecheck(e) {
+    let { checked, value } = e.target;
 
-   if(checked){
-    setcheckbox([...checkbox,value])
+    if (checked) {
+      setcheckbox([...checkbox, value]);
+    } else {
+      setcheckbox([...checkbox.filter((i) => i != value)]);
+    }
 
-   }else{
-   setcheckbox( [...checkbox.filter((i)=>(i!=value))])
-   }
-   
-   
     
+
+
 
 
   }
 
   useEffect(() => {
-let copy=productinfo.slice()
-   
-    if(checkbox.length>0){
-    let d= productinfo.filter((i)=>checkbox.includes(i.category))
+    let copy = productinfo.slice();
 
+    if (checkbox.length > 0) {
+      let d = productinfo.filter((i) => checkbox.includes(i.category));
 
-copy=[...d]
-
-
-  
- 
-    
-      
+      copy = [...d]
     }
+
+
+
+
+    
     if (sort == "Low") {
-      if (search) {
-        let searchValue = search.toUpperCase().trim();
-
-        let d = copy.filter((i) =>
-          i.title.toUpperCase().trim().includes(searchValue),
-        )
-        if(d==""){
-          setloadstate("Product Not Found")
-          
-        }
-
-        setProductData(d);
-      }
-
-
-      
+   if(!search){
+    setProductData(copy)
+   }
 
       setProductData((productinfo) =>
         [...productinfo].sort((a, b) => a.price - b.price),
       );
     } else if (sort == "High") {
-      if (search) {
-        let searchValue = search.toUpperCase().trim();
-
-        let d = productinfo.filter((i) =>
-          i.title.toUpperCase().trim().includes(searchValue),
-        );
-           if(d==""){
-          setloadstate("Product Not Found")
-          
-        }
-
-        setProductData(d);
-      }
-
+      if(!search){
+    setProductData(copy)
+   }
+      
       setProductData((productinfo) =>
         [...productinfo].sort((a, b) => b.price - a.price),
       );
-    } else if (search) {
-      let searchValue = search.toUpperCase().trim();
-
-      let d = productinfo.filter((i) =>
-        i.title.toUpperCase().trim().includes(searchValue),
-      );
-         if(d==""){
-          setloadstate("Product Not Found")
-          
-        }
-
-      setProductData(d);
-    } else 
-      {
+    }else {
       setProductData(copy);
     }
-  }, [sort, search,checkbox]);
+
+
+ if (search) {
+      let searchValue = search.toUpperCase().trim();
+
+      if(searchValue){
+  let d=copy.filter((i) =>
+        i.title.toUpperCase().trim().includes(searchValue) )
+      if (d == "") {
+
+      
+        setloadstate("Product Not Found");
+      }
+setProductData(d)
+      
+
+      
+      }
+      
+
+   
+
+
+ 
+   
+
+     
+    }
+    
+
+
+  }, [sort, search, checkbox]);
 
   return (
     <div className="h-auto bg-blue-400  z-[-1] pt-35 ">
-      <div className="w-full h-20  item-center justify-center flex ">
+      <div className="w-full h-18  item-center justify-center flex ">
         <h1 className="font-mono text-6xl text-black">Products</h1>
       </div>
 
-      <div className=" w-full h-auto px-3">
+      <div className=" w-full  h-auto px-3">
         <div className="w-full h-full flex rounded-lg gap-4 relative pt-18 max-[900px]:flex-col max-[900px]:justify-center max-[900px]:items-center ">
           <div className=" h-1/3 w-1/5 bg-sky-100 rounded-lg  mt-4 flex flex-col justify-start items-center py-5 gap-4 max-[900px]:w-80">
             <h1 className="text-3xl font-mono max-[1184px]:text-xl max-[900px]:text-2xl">
@@ -119,8 +114,7 @@ copy=[...d]
               <div className="flex gap-9 text-2xl font-mono justify-center items-center">
                 <label>Men</label>
                 <input
-
-                onChange={handlecheck}
+                  onChange={handlecheck}
                   type="checkbox"
                   name="categories"
                   className="w-10 h-5  cursor-pointer"
@@ -130,7 +124,7 @@ copy=[...d]
               <div className=" flex gap-2 text-2xl font-mono justify-center items-center">
                 <label>Women</label>
                 <input
-                   onChange={handlecheck}
+                  onChange={handlecheck}
                   type="checkbox"
                   name="categories"
                   className="w-10 h-5 cursor-pointer "
@@ -140,7 +134,7 @@ copy=[...d]
               <div className=" flex gap-5 text-2xl font-mono justify-center items-center">
                 <label>Kids</label>
                 <input
-                   onChange={handlecheck}
+                  onChange={handlecheck}
                   type="checkbox"
                   name="categories"
                   className="w-10 h-5  cursor-pointer"
@@ -179,8 +173,6 @@ copy=[...d]
               </div>
             </div>
 
-         
-       
             {productData != false ? (
               productData.map((e, idx) => {
                 return (
@@ -194,11 +186,10 @@ copy=[...d]
                 );
               })
             ) : (
-              <h1 className="h-[80vh] flex text-3xl font-bold text-black justify-center items-center">{loadstate}</h1>
+              <h1 className="h-[80vh] flex text-3xl font-bold text-black justify-center items-center">
+                {loadstate}
+              </h1>
             )}
-               
-  
-
           </div>
         </div>
       </div>

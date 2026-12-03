@@ -6,73 +6,57 @@ function UserData({ children }) {
   let [cartItem, setCartItem] = useState({});
 
 
-function cartTotal(){
-    let totalValue = 0
 
-    for (let id in cartItem){
-      // console.log("total cart ",id)
-      for(let size in cartItem[id]){
-        // console.log("total cart size ",size)
-        // console.log("total cart number ",cartItem[id][size])
-        if(cartItem[id][size]>0){
-          totalValue += cartItem[id][size]
+
+  
+
+  function cartTotal() {
+    let totalValue = 0;
+
+    for (let id in cartItem) {
+      for (let color in cartItem[id]) {
+        for (let size in cartItem[id][color]) {
+          if (cartItem[id][color][size] > 0) {
+            totalValue += cartItem[id][color][size];
+          }
         }
-
-       
-
       }
     }
-
-    return totalValue
-
+    return totalValue;
   }
 
-  function addToCart(id, size,setsizes,colors) {
+  function addToCart(id, size, setsizes, colors) {
     if (size == "") {
-     setsizes(" Please provide the size")
+      setsizes(" Please provide the size");
       return;
     }
 
-  console.log(colors);
-  
-   
-    
     let copy = structuredClone(cartItem);
-   
+
     console.log("Cart ITEM : ", copy);
     if (copy[id]) {
-      if (copy[id][size]) {
-        copy[id][size] += 1;
-        
+      if (copy[id][colors]) {
+        if (copy[id][colors][size]) {
+          copy[id][colors][size] += 1;
+        } else {
+          copy[id][colors][size] = 1;
+        }
       } else {
-        copy[id][size] = 1;
+        copy[id][colors] = {};
+        copy[id][colors][size] = 1;
       }
     } else {
       copy[id] = {};
-      copy[id][size] = 1;
-      
-     
+      copy[id][colors] = {};
+      copy[id][colors][size] = 1;
     }
-console.log(copy);
 
-
-
-    setCartItem(copy)
-
-
-  
-    
+    setCartItem(copy);
   }
 
-
-
-useEffect(() => {
-cartTotal()
- 
-}, [cartItem])
-
-
-
+  useEffect(() => {
+    cartTotal();
+  }, [cartItem]);
 
   let obj = {
     addToCart,
