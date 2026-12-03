@@ -22,36 +22,19 @@ const Cartpage = () => {
               />
             </div>
             <div
-              className=" flex justify-start ml-4 gap-15 w-full items-center max-[1029px]:flex-col max-[1029px]:items-start max-[1029px]:gap-2 max-[1029px]:
+              className=" flex justify-start ml-3 gap-18 w-full items-center max-[1029px]:flex-col max-[1029px]:items-start max-[1029px]:gap-2 max-[1029px]:
 px-2   max-[1338px]:gap-20"
             >
-              <div className=" text-xl  font-semibold font-mono max-[1029px]:text-lg ">
+              <div className=" text-lg  font-semibold font-mono max-[1029px]:text-lg ">
                 <h1>Jeanseee</h1>
               </div>
               <div className=" flex  font-bold whitespace-nowrap text-lg">
-                Size :
-                <select
-                  className="cursor-pointer font-normal flex w-10"
-                  name="Size"
-                  id=""
-                >
-                  <option className="text-sm" value="">
-                    M{" "}
-                  </option>
-                  <option className="text-sm" value="">
-                    XL
-                  </option>
-                  <option className="text-sm" value="">
-                    L
-                  </option>
-                </select>
+                M
               </div>
 
-              <div className=" flex  font-bold justify-center text-lg items-center gap-3 max-[1029px]:text-lg max-[1029px]:gap-2">
-                Color
-                <div className="bg-red-500 rounded-full h-4 w-4 max-[1029px]:h-4 max-[1029px]:w-4">
-                  {" "}
-                </div>
+              <div className=" flex  whitespace-nowrap font-bold justify-center text-lg items-center gap-1 max-[1029px]:text-lg max-[1029px]:gap-2">
+                Color:<h1 className="text-lg">Red</h1>
+                
               </div>
 
               <div className="flex gap-3  font-bold text-xl justify-center items-center max-[1029px]:text-lg">

@@ -147,7 +147,7 @@ const Singleproduct = () => {
               <div className=" flex  pt-4 justify-between items-center ">
                 <button
                   onClick={() => {
-                    addToCart(datapr.id, sizes, setsizes);
+                    addToCart(datapr.id, sizes, setsizes,colors);
                   }}
                   className=" h-12 bg-red-500 text-xl white font-mono w-48 rounded-xl whitespace-nowrap text-white  cursor-pointer active:scale-110 max-[1293px]:w-40 max-[1124px]:text-lg max-[1124px]:w-35 max-[369px]:w-30 max-[369px]:text-sm"
                 >
