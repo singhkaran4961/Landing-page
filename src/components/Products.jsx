@@ -29,7 +29,7 @@ const {addToCart}= useContext(UserContext)
         </div>
         <div className=" text-center">
             <h1 className='text-xl text-black'>{ name}</h1>
-            <h1 className='text-lg text-gray-500'>{price }</h1>
+            <h1 className='text-lg text-gray-500'>${price }</h1>
 
 
         </div>

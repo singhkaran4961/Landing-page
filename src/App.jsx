@@ -28,7 +28,7 @@ useEffect(() => {
 
   return (
     <>
-      <div className="h-auto  bg-blue-400 scroll-smooth ">
+      <div className="h-screen bg-blue-400 scroll-smooth ">
         {/* <Login/> */}
 
         <Navbar />

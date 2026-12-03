@@ -1,13 +1,12 @@
-
 export const productinfo = [
   {
     id: 1,
     title: "Classic Cotton T-Shirt",
     brandName: "Northline",
     description: "A soft, breathable cotton T-shirt for everyday wear.",
-    price: "$24",
-    
+    price: "24",
     rating: 4.6,
+    category: "men",
     sizes: ["XS", "S", "M", "L", "XL"],
     colors: [
       { name: "White", value: "#FFFFFF" },
@@ -25,8 +24,9 @@ export const productinfo = [
     title: "Relaxed Denim Jacket",
     brandName: "Blue Harbor",
     description: "A relaxed-fit denim jacket with classic metal buttons.",
-    price: "$79",
-        rating: 4.8,
+    price: "79",
+    rating: 4.8,
+    category: "men",
     sizes: ["S", "M", "L", "XL", "XXL"],
     colors: [
       { name: "Indigo", value: "#243B6B" },
@@ -43,8 +43,9 @@ export const productinfo = [
     title: "Linen Button-Down Shirt",
     brandName: "Coast & Field",
     description: "A lightweight linen shirt suited to warm days and easy layering.",
-    price: "$54",
-        rating: 4.3,
+    price: "54",
+    rating: 4.3,
+    category: "men",
     sizes: ["XS", "S", "M", "L", "XL"],
     colors: [
       { name: "Sand", value: "#D6C5A5" },
@@ -62,9 +63,9 @@ export const productinfo = [
     title: "Straight-Leg Jeans",
     brandName: "Denim Works",
     description: "Comfortable straight-leg jeans made for daily wear.",
-    price: "$68",
-    
+    price: "68",
     rating: 4.1,
+    category: "men",
     sizes: ["28", "30", "32", "34", "36"],
     colors: [
       { name: "Dark Wash", value: "#1F355E" },
@@ -81,8 +82,9 @@ export const productinfo = [
     title: "Ribbed Knit Sweater",
     brandName: "Soft Thread",
     description: "A cozy ribbed sweater with a comfortable, relaxed fit.",
-    price: "$62",
-        rating: 4.7,
+    price: "62",
+    rating: 4.7,
+    category: "women",
     sizes: ["XS", "S", "M", "L", "XL"],
     colors: [
       { name: "Terracotta", value: "#C47A62" },
@@ -100,8 +102,9 @@ export const productinfo = [
     title: "Everyday Chino Pants",
     brandName: "Fieldstone",
     description: "Versatile chinos with a clean look and a touch of stretch.",
-    price: "$58",
-        rating: 4.2,
+    price: "58",
+    rating: 4.2,
+    category: "men",
     sizes: ["28", "30", "32", "34", "36"],
     colors: [
       { name: "Khaki", value: "#C2A878" },
@@ -119,19 +122,19 @@ export const productinfo = [
     title: "Lightweight Puffer Vest",
     brandName: "Trailmark",
     description: "A lightweight insulated vest for layering on cool days.",
-    price: "$89",
-    
+    price: "89",
     rating: 4.5,
-    sizes: ["S", "M", "L", "XL", "XXL"],
+    category: "kids",
+    sizes: ["2T", "3T", "4T", "5", "6", "7"],
     colors: [
       { name: "Black", value: "#1F2937" },
       { name: "Red", value: "#B83232" },
       { name: "Pine Green", value: "#1E5B47" }
     ],
     images: [
-      "https://images.unsplash.com/photo-1544923246-77307dd654cb?auto=format&fit=crop&w=800&q=80",
-      "https://images.unsplash.com/photo-1548126032-079a0fb0099d?auto=format&fit=crop&w=800&q=80",
-      "https://images.unsplash.com/photo-1551028719-00167b16eac5?auto=format&fit=crop&w=800&q=80"
+      "https://images.unsplash.com/photo-1519238263530-99bdd11df2ea?auto=format&fit=crop&w=800&q=80",
+      "https://images.unsplash.com/photo-1503919005314-30d93d07d823?auto=format&fit=crop&w=800&q=80",
+      "https://images.unsplash.com/photo-1519457431-44ccd64a579b?auto=format&fit=crop&w=800&q=80"
     ]
   },
   {
@@ -139,8 +142,9 @@ export const productinfo = [
     title: "Pleated Midi Skirt",
     brandName: "Marlow Lane",
     description: "A flowing midi skirt with soft pleats and an easy waistband.",
-    price: "$47",
-        rating: 4.4,
+    price: "47",
+    rating: 4.4,
+    category: "women",
     sizes: ["XS", "S", "M", "L", "XL"],
     colors: [
       { name: "Berry", value: "#8B3A5B" },
@@ -158,19 +162,19 @@ export const productinfo = [
     title: "Performance Hoodie",
     brandName: "Motion Club",
     description: "A soft, moisture-wicking hoodie for workouts and relaxed weekends.",
-    price: "$52",
-    
+    price: "52",
     rating: 4.6,
-    sizes: ["S", "M", "L", "XL", "XXL"],
+    category: "kids",
+    sizes: ["2T", "3T", "4T", "5", "6", "7"],
     colors: [
       { name: "Gray", value: "#6B7280" },
       { name: "Black", value: "#111827" },
       { name: "Violet", value: "#7C3AED" }
     ],
     images: [
-      "https://images.unsplash.com/photo-1556821840-3a63f95609a7?auto=format&fit=crop&w=800&q=80",
-      "https://images.unsplash.com/photo-1578681994506-b8f463449011?auto=format&fit=crop&w=800&q=80",
-      "https://images.unsplash.com/photo-1620799140408-edc6dcb6d633?auto=format&fit=crop&w=800&q=80"
+      "https://images.unsplash.com/photo-1519238263530-99bdd11df2ea?auto=format&fit=crop&w=800&q=80",
+      "https://images.unsplash.com/photo-1503919005314-30d93d07d823?auto=format&fit=crop&w=800&q=80",
+      "https://images.unsplash.com/photo-1519457431-44ccd64a579b?auto=format&fit=crop&w=800&q=80"
     ]
   },
   {
@@ -178,9 +182,9 @@ export const productinfo = [
     title: "Tailored Blazer",
     brandName: "West & Alder",
     description: "A single-button blazer with a polished shape for work or events.",
-    price: "$11",
-    
+    price: "110",
     rating: 4.9,
+    category: "women",
     sizes: ["XS", "S", "M", "L", "XL"],
     colors: [
       { name: "Black", value: "#1F2937" },
@@ -188,10 +192,9 @@ export const productinfo = [
       { name: "Burgundy", value: "#7A263A" }
     ],
     images: [
-
-       "https://images.unsplash.com/photo-1507679799987-c73779587ccf?auto=format&fit=crop&w=800&q=80",
-      "https://images.unsplash.com/photo-1591047139829-d91aecb6caea?auto=format&fit=crop&w=800&q=80",
-      "https://images.unsplash.com/photo-1592878904946-b3cd8ae243d0?auto=format&fit=crop&w=800&q=80"
+      "https://images.unsplash.com/photo-1483985988355-763728e1935b?auto=format&fit=crop&w=800&q=80",
+      "https://images.unsplash.com/photo-1591369822096-ffd140ec948f?auto=format&fit=crop&w=800&q=80",
+      "https://images.unsplash.com/photo-1598554747436-c9293d6a588f?auto=format&fit=crop&w=800&q=80"
     ]
   },
   {
@@ -199,18 +202,19 @@ export const productinfo = [
     title: "Relaxed Cargo Shorts",
     brandName: "Urban Current",
     description: "Casual cotton cargo shorts with roomy pockets and an adjustable waist.",
-    price: "$42",
-        rating: 4.0,
-    sizes: ["28", "30", "32", "34", "36"],
+    price: "42",
+    rating: 4.0,
+    category: "kids",
+    sizes: ["2T", "3T", "4T", "5", "6", "7"],
     colors: [
       { name: "Sage", value: "#69734D" },
       { name: "Khaki", value: "#C2A878" },
       { name: "Charcoal", value: "#374151" }
     ],
     images: [
-      "https://images.unsplash.com/photo-1591195853828-11db59a44f6b?auto=format&fit=crop&w=800&q=80",
-      "https://images.unsplash.com/photo-1517445312882-bc9910d016b7?auto=format&fit=crop&w=800&q=80",
-      "https://images.unsplash.com/photo-1598033129183-c4f50c736f10?auto=format&fit=crop&w=800&q=80"
+      "https://images.unsplash.com/photo-1503919005314-30d93d07d823?auto=format&fit=crop&w=800&q=80",
+      "https://images.unsplash.com/photo-1519457431-44ccd64a579b?auto=format&fit=crop&w=800&q=80",
+      "https://images.unsplash.com/photo-1519238263530-99bdd11df2ea?auto=format&fit=crop&w=800&q=80"
     ]
   },
   {
@@ -218,8 +222,9 @@ export const productinfo = [
     title: "Soft Jersey Dress",
     brandName: "Sunday Studio",
     description: "An easy-to-wear jersey dress with a comfortable, flattering fit.",
-    price: "$64",
-        rating: 4.7,
+    price: "64",
+    rating: 4.7,
+    category: "women",
     sizes: ["XS", "S", "M", "L", "XL"],
     colors: [
       { name: "Rose", value: "#B85C70" },
@@ -233,8 +238,6 @@ export const productinfo = [
     ]
   }
 ];
-
-
 
 
 

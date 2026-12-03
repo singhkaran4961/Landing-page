@@ -82,7 +82,7 @@ const Singleproduct = () => {
               </div>
               <div className=" flex  justify-between  items-center">
                 <h1 className="text-2xl  max-[426px]:text-lg">
-                  {datapr.price}
+                  ${datapr.price}
                 </h1>
                 <h1 className="flex justify-center items-center text-2xl  max-[426px]:text-lg">
                   <IoMdStar />
@@ -111,7 +111,7 @@ const Singleproduct = () => {
                         setcolors(e.name);
                       }}
                       key={idx}
-                      className={`h-12 w-22 cursor-pointer active:scale-110`}
+                      className={`h-12 w-22 cursor-pointer  active:scale-110 ${colors==e.name ? `border-blue-600 border-4`:`border-none`}`}
                       style={{ backgroundColor: `${e.value}` }}
                     ></div>
                   );
@@ -135,7 +135,7 @@ const Singleproduct = () => {
                           setsizes(e);
                         }}
                         key={idx}
-                        className="h-9 bg-white w-15 cursor-pointer rounded-xl flex justify-center items-center active:scale-110"
+                        className={`h-9 w-15 cursor-pointer rounded-xl flex justify-center items-center active:scale-110 ${sizes==e ?`bg-black text-white`:` bg-white` }`}
                       >
                         {e}
                       </button>
