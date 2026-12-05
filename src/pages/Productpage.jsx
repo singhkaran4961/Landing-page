@@ -37,7 +37,7 @@ const Productpage = () => {
     let copy = productinfo.slice();
 
     if (checkbox.length > 0) {
-      let d = productinfo.filter((i) => checkbox.includes(i.category));
+      let d = productinfo.filter((i) => checkbox.includes(i.category))
 
       copy = [...d]
     }

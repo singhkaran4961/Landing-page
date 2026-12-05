@@ -1,8 +1,68 @@
-import React from "react";
+import React, { useContext, useEffect, useState } from "react";
 import { MdDelete } from "react-icons/md";
 import { RxCross2 } from "react-icons/rx";
+import { UserContext } from "../components/Addtocontext";
+import { productinfo } from "../data";
+import { data } from "react-router-dom";
+
 
 const Cartpage = () => {
+  let { cartItem } = useContext(UserContext);
+  const [productdata, setproductdata] = useState("")
+  
+  
+
+ 
+
+  useEffect(() => {
+    let products = [];
+
+    for (let id in cartItem) {
+      for (let color in cartItem[id]) {
+        for (let size in cartItem[id][color])
+          if (cartItem[id][color][size] > 0) {
+            products.push({
+              id: id,
+              size: size,
+              color: color,
+              qty: cartItem[id][color][size],
+            })
+            
+             
+              console.log(products);
+              
+
+          }
+         
+      }
+    }
+
+  
+
+  setproductdata(products)
+
+  
+
+
+
+    
+  }, [cartItem]);
+
+
+ 
+
+
+
+
+  
+
+
+  
+
+
+
+
+
   return (
     <div className="h-auto bg-blue-500 w-full pt-30">
       <div className="w-full h-20  item-center justify-center flex  ">
@@ -13,7 +73,13 @@ const Cartpage = () => {
 
       <div className="h-auto flex justify-center  gap-10 items-center max-[1338px]:flex-col-reverse   max-[1338px]:gap-0  ">
         <div className="h-180 w-250  mb-3 flex flex-col justify-start gap-5  items-center overflow-y-scroll scrollbar-none  p-4  max-[1338px]:w-full ">
-          <div className="w-220 flex   justify-between px-6 items-center  h-30 shrink-0  bg-white border shadow-lg shadow-black rounded-lg max-[1029px]:h-50 max-[1029px]:px-2 max-[1029px]:relative  max-[1338px]:w-250  max-[1029px]:w-full ">
+          {
+           productdata == ""?<h1 className="text-4xl text-black font-bold">Cart is Empty</h1>:
+
+          productdata.map((e,idx)=>{
+
+            return(
+ <div key={idx} className="w-220 flex   justify-between px-6 items-center  h-30 shrink-0  bg-white border shadow-lg shadow-black rounded-lg max-[1029px]:h-50 max-[1029px]:px-2 max-[1029px]:relative  max-[1338px]:w-250  max-[1029px]:w-full ">
             <div className="  h-22 w-25 flex overflow-hidden max-[1029px]:h-46 max-[1029px]:w-80  max-[1338px]:w-30  ">
               <img
                 className="h-full w-full shrink-0 transition-all ease-in duration-150 hover:scale-120 "
@@ -23,25 +89,24 @@ const Cartpage = () => {
             </div>
             <div
               className=" flex justify-start ml-3 gap-18 w-full items-center max-[1029px]:flex-col max-[1029px]:items-start max-[1029px]:gap-2 max-[1029px]:
-px-2   max-[1338px]:gap-20"
+              px-2   max-[1338px]:gap-20"
             >
               <div className=" text-lg  font-semibold font-mono max-[1029px]:text-lg ">
-                <h1>Jeanseee</h1>
+                <h1>name</h1>
               </div>
               <div className=" flex  font-bold whitespace-nowrap text-lg">
-                M
+                {e.size}
               </div>
 
               <div className=" flex  whitespace-nowrap font-bold justify-center text-lg items-center gap-1 max-[1029px]:text-lg max-[1029px]:gap-2">
-                Color:<h1 className="text-lg">Red</h1>
-                
+                Color:<h1 className="text-lg">{e.color}</h1>
               </div>
 
               <div className="flex gap-3  font-bold text-xl justify-center items-center max-[1029px]:text-lg">
                 <button className="h-6 w-6 flex justify-center items-center cursor-pointer text-lg font-bold  bg-gray-200 ">
                   +
                 </button>
-                3
+                {e.qty}
                 <button className="h-6 w-6 flex justify-center cursor-pointer text-lg font-bold items-center bg-gray-200 ">
                   -
                 </button>
@@ -60,8 +125,15 @@ px-2   max-[1338px]:gap-20"
               </div>
             </div>
           </div>
+            )
+
+
+
+          })
+          }
+         
         </div>
-        <div className=" h-180 w-110 p-4  max-[1338px]:h-auto   max-[456px]:w-full">
+        {/* <div className=" h-180 w-110 p-4  max-[1338px]:h-auto   max-[456px]:w-full">
           <div className=" h-auto w-full gap-[0.9px] flex flex-col p-[0.9px] shadow-lg  overflow-hidden rounded-lg  shadow-black bg-black">
             <div className=" w-full h-20 bg-blue-100 flex  items-center text-2xl justify-between px-10    max-[456px]:text-xl">
               <h1>Gross</h1>
@@ -76,7 +148,7 @@ px-2   max-[1338px]:gap-20"
               <h1>1200</h1>
             </div>
           </div>
-        </div>
+        </div> */}
       </div>
     </div>
   );

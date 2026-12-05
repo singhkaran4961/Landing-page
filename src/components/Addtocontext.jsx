@@ -25,15 +25,15 @@ function UserData({ children }) {
     return totalValue;
   }
 
-  function addToCart(id, size, setsizes, colors) {
+  function addToCart(id, size, colors) {
     if (size == "") {
-      setsizes(" Please provide the size");
+      alert(" Please provide the size");
       return;
     }
 
     let copy = structuredClone(cartItem);
 
-    console.log("Cart ITEM : ", copy);
+  
     if (copy[id]) {
       if (copy[id][colors]) {
         if (copy[id][colors][size]) {
@@ -47,7 +47,7 @@ function UserData({ children }) {
       }
     } else {
       copy[id] = {};
-      copy[id][colors] = {};
+      copy[id][colors] = {}
       copy[id][colors][size] = 1;
     }
 
@@ -61,6 +61,7 @@ function UserData({ children }) {
   let obj = {
     addToCart,
     cartTotal,
+    cartItem,
   };
 
   return <UserContext.Provider value={obj}>{children}</UserContext.Provider>;
