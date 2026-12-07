@@ -3,7 +3,6 @@ import { MdOutlineSearch } from "react-icons/md";
 import Products from "../components/Products";
 import { productinfo } from "../data";
 
-
 const Productpage = () => {
   const [sort, setSort] = useState("Relevant");
   const [checkbox, setcheckbox] = useState([]);
@@ -12,9 +11,6 @@ const Productpage = () => {
   const [loadstate, setloadstate] = useState("Loading...");
   function Sorting(e) {
     setSort(e.target.value);
-
-
-    
   }
 
   function handlecheck(e) {
@@ -25,77 +21,50 @@ const Productpage = () => {
     } else {
       setcheckbox([...checkbox.filter((i) => i != value)]);
     }
-
-    
-
-
-
-
   }
 
   useEffect(() => {
     let copy = productinfo.slice();
 
     if (checkbox.length > 0) {
-      let d = productinfo.filter((i) => checkbox.includes(i.category))
+      let d = productinfo.filter((i) => checkbox.includes(i.category));
 
-      copy = [...d]
+      copy = [...d];
     }
 
-
-
-
-    
     if (sort == "Low") {
-   if(!search){
-    setProductData(copy)
-   }
+      if (!search) {
+        setProductData(copy);
+      }
 
       setProductData((productinfo) =>
         [...productinfo].sort((a, b) => a.price - b.price),
       );
     } else if (sort == "High") {
-      if(!search){
-    setProductData(copy)
-   }
-      
+      if (!search) {
+        setProductData(copy);
+      }
+
       setProductData((productinfo) =>
         [...productinfo].sort((a, b) => b.price - a.price),
       );
-    }else {
+    } else {
       setProductData(copy);
     }
 
-
- if (search) {
+    if (search) {
       let searchValue = search.toUpperCase().trim();
 
-      if(searchValue){
-  let d=copy.filter((i) =>
-        i.title.toUpperCase().trim().includes(searchValue) )
-      if (d == "") {
-
-      
-        setloadstate("Product Not Found");
+      if (searchValue) {
+        let d = copy.filter((i) =>
+          i.title.toUpperCase().trim().includes(searchValue),
+        );
+        if (d == "") {
+          setloadstate("Product Not Found");
+        }
+        setProductData(d);
       }
-setProductData(d)
-      
-
-      
-      }
-      
-
-   
-
-
- 
-   
-
-     
     }
-    
-
-
   }, [sort, search, checkbox]);
 
   return (

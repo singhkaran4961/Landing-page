@@ -8,13 +8,15 @@ import { data } from "react-router-dom";
 
 const Cartpage = () => {
   let { cartItem } = useContext(UserContext);
-  const [productdata, setproductdata] = useState("")
-  
+  const [productdata, setproductdata] = useState([])
+
+  const [allproimg, setallproimg] = useState('')
   
 
  
 
   useEffect(() => {
+    
     let products = [];
 
     for (let id in cartItem) {
@@ -28,8 +30,9 @@ const Cartpage = () => {
               qty: cartItem[id][color][size],
             })
             
+            
              
-              console.log(products);
+            
               
 
           }
@@ -50,11 +53,43 @@ const Cartpage = () => {
 
 
  
+useEffect(() => {
+
+
+ 
+ let copy=productinfo.slice()
+
+
+ let arr=[]
+ if(productdata.length>0){
+ productdata.forEach((elem)=>{
+
+
+  const d=copy.find((i)=>i.id==elem.id)
+
+  arr.push({["image"]:d.images[0],["title"]:d.title})
+ })
+
+ }
+
+
+ 
+setallproimg(arr);
 
 
 
 
-  
+
+
+
+ 
+ 
+}, [productdata,cartItem])
+
+
+
+
+
 
 
   
@@ -79,8 +114,10 @@ const Cartpage = () => {
           productdata.map((e,idx)=>{
 
             return(
- <div key={idx} className="w-220 flex   justify-between px-6 items-center  h-30 shrink-0  bg-white border shadow-lg shadow-black rounded-lg max-[1029px]:h-50 max-[1029px]:px-2 max-[1029px]:relative  max-[1338px]:w-250  max-[1029px]:w-full ">
+           <div key={idx} className="w-220 flex   justify-between px-6 items-center  h-30 shrink-0  bg-white border shadow-lg shadow-black rounded-lg max-[1029px]:h-50 max-[1029px]:px-2 max-[1029px]:relative  max-[1338px]:w-250  max-[1029px]:w-full ">
             <div className="  h-22 w-25 flex overflow-hidden max-[1029px]:h-46 max-[1029px]:w-80  max-[1338px]:w-30  ">
+
+              
               <img
                 className="h-full w-full shrink-0 transition-all ease-in duration-150 hover:scale-120 "
                 src="https://images.unsplash.com/photo-1507679799987-c73779587ccf?auto=format&fit=crop&w=800&q=80"
