@@ -29,6 +29,7 @@ const Singleproduct = () => {
       setimageset(data.images[0]);
       setcolors(data.colors[0].name);
       setcolor(data.colors);
+      setsizes("")
     
     } else {
       setdatapr(undefined);

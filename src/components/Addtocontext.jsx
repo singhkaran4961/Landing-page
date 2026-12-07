@@ -54,6 +54,16 @@ function UserData({ children }) {
     setCartItem(copy);
   }
 
+
+function updatecheck(id,size,color,value){
+
+let updatecart=structuredClone(cartItem)
+updatecart[id][color][size]=value
+setCartItem(updatecart)
+
+
+}
+
   useEffect(() => {
     cartTotal();
   }, [cartItem]);
@@ -62,7 +72,12 @@ function UserData({ children }) {
     addToCart,
     cartTotal,
     cartItem,
+    updatecheck,
   };
+
+
+
+
 
   return <UserContext.Provider value={obj}>{children}</UserContext.Provider>;
 }

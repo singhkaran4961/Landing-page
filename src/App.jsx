@@ -13,6 +13,7 @@ import Prac from "./pages/Prac";
 import Errorpage from "./pages/Errorpage";
 import { useEffect } from "react";
 import Cartpage from "./pages/Cartpage";
+import Carttotalpage from "./pages/Carttotalpage";
 
 const App = () => {
 
@@ -37,9 +38,11 @@ useEffect(() => {
           <Route path="/" element={<Page1 />}></Route>
           <Route path="/productpage" element={<Productpage />}></Route>
           <Route path="/about" element={<About />}></Route>
+          <Route path="/carttotal" element={<Carttotalpage/>}></Route>
+        
           <Route path="/contactus" element={<Contact />}></Route>
         <Route path="/contactus" element={<Contact />}></Route>
-           <Route path="/Cartpage" element={<Cartpage/>}></Route>
+           <Route path="/cartpage" element={<Cartpage/>}></Route>
           <Route path="/productpage/:pid" element={<Singleproduct />}></Route>
           <Route path="*" element={<Errorpage/>}></Route>
         </Routes>

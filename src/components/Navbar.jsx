@@ -45,7 +45,7 @@ const Navbar = () => {
         
            
           </a>
-          <Link to={"/Cartpage"} className="   w-10  h-10 flex  justify-center items-center hover:scale-120 relative">
+          <Link to={"/cartpage"} className="   w-10  h-10 flex  justify-center items-center hover:scale-120 relative">
             <div className="absolute text-[0.6rem] flex text-center  font-bold p-2 justify-center items-center right-0 top-0 bg-red-500 h-4  w-4 rounded-full">{cartTotal()}</div>
 
 
