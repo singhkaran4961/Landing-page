@@ -4,6 +4,7 @@ import { RxCross2 } from "react-icons/rx";
 import { UserContext } from "../components/Addtocontext";
 import { productinfo } from "../data";
 import { data, Link } from "react-router-dom";
+import Cartdetails from "../components/Cartdetails";
 
 
 const Cartpage = () => {
@@ -53,38 +54,7 @@ const Cartpage = () => {
 
 
  
-useEffect(() => {
 
-
- 
- let copy=productinfo.slice()
-
-
- let arr=[]
- if(productdata.length>0){
- productdata.forEach((elem)=>{
-
-
-  const d=copy.find((i)=>i.id==elem.id)
-
-  arr.push({["image"]:d.images[0],["title"]:d.title})
- })
-
- }
-
-
- 
-setallproimg(arr);
-
-
-
-
-
-
-
- 
- 
-}, [productdata,cartItem])
 
 
 
@@ -109,8 +79,8 @@ setallproimg(arr);
         </h1>
       </div>
 
-      <div className="h-auto flex justify-center  gap-10 items-center max-[1338px]:flex-col-reverse   max-[1338px]:gap-0  ">
-        <div className="h-180 w-250  mb-3 flex flex-col justify-start gap-5  items-center overflow-y-scroll scrollbar-none  p-4  max-[1338px]:w-full ">
+      <div className=" flex pb-5  flex-col justify-center   items-center      ">
+        <div className="h-screen w-250  mb-3 flex flex-col justify-start gap-5  items-center   p-4  max-[1338px]:w-full ">
           {
            productdata == ""?<h1 className=" w-full h-[40%]  flex text-center justify-center items-center text-4xl text-black font-bold">Cart is Empty</h1>:
 
@@ -120,8 +90,8 @@ setallproimg(arr);
 
 
             return(
-           <div key={idx} className="w-240 flex   justify-between px-8 items-center  h-30 shrink-0  bg-white border shadow-lg shadow-black rounded-lg max-[1029px]:h-50 max-[1029px]:px-2 max-[1029px]:relative  max-[1338px]:w-250  max-[1029px]:w-full ">
-            <div className="  h-18 w-22 flex overflow-hidden max-[1029px]:h-46 max-[1029px]:w-80  max-[1338px]:w-30  ">
+       <div key={idx} className="w-240 flex   justify-between px-8 items-center  h-30 shrink-0  bg-white border shadow-lg shadow-black rounded-lg max-[1029px]:h-50 max-[1029px]:px-2 max-[1029px]:relative  max-[1338px]:w-250  max-[1029px]:w-full ">
+              <div className="  h-18 w-22 flex overflow-hidden max-[1029px]:h-46 max-[1029px]:w-80  max-[1338px]:w-30  ">
 
               
               <img
@@ -162,7 +132,9 @@ setallproimg(arr);
               </div>
             </div>
           </div>
+
             )
+
 
 
 
@@ -170,25 +142,11 @@ setallproimg(arr);
           }
 
 
-          <Link to={"/carttotal"}><button className={`bg-white h-15 w-50 cursor-pointer whitespace-nowrap rounded-full text-lg text-red-500  active:scale-115~ ${productdata==""?`hidden`:``}`}>Procced to checkout </button></Link>
+      <Link to={"/carttotal"}><button className={`bg-black h-15 w-50 cursor-pointer whitespace-nowrap rounded-full text-lg text-white  active:scale-115~ ${productdata==""?`hidden`:``}`}>Go to payment page </button></Link>
          
         </div>
-        {/* <div className=" h-180 w-110 p-4  max-[1338px]:h-auto   max-[456px]:w-full">
-          <div className=" h-auto w-full gap-[0.9px] flex flex-col p-[0.9px] shadow-lg  overflow-hidden rounded-lg  shadow-black bg-black">
-            <div className=" w-full h-20 bg-blue-100 flex  items-center text-2xl justify-between px-10    max-[456px]:text-xl">
-              <h1>Gross</h1>
-              <h1>1200</h1>
-            </div>
-            <div className=" w-full h-20 bg-blue-100 flex  items-center text-2xl justify-between px-10 max-[456px]:text-xl">
-              <h1>Shipping</h1>
-              <h1>200</h1>
-            </div>
-            <div className=" w-full h-20 bg-black flex  text-white items-center text-2xl justify-between px-10 max-[456px]:text-xl">
-              <h1>Net Total</h1>
-              <h1>1200</h1>
-            </div>
-          </div>
-        </div> */}
+            
+     
       </div>
     </div>
   );
